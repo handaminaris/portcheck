@@ -187,8 +187,8 @@ scanBtn.addEventListener("click", async () => {
     return;
   }
 
-  if (ports.length > 100) {
-    showError("Maksimal 100 port per scan.");
+  if (ports.length > 50) {
+    showError("Maksimal 50 port per scan.");
     return;
   }
 
