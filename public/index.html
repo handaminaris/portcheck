@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Port Checker - Cek Port Terbuka Online</title>
+  <meta name="description" content="Tool online gratis untuk mengecek port terbuka (TCP). Scan port server, game, aplikasi, dan custom port." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <h1>Port Checker</h1>
+      </div>
+      <p class="tagline">Cek port terbuka secara online — cepat &amp; gratis</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Scanner Card -->
+    <section class="card scanner-card" aria-label="Port Scanner">
+      <div class="input-group">
+        <label for="hostInput">Domain / IP Address</label>
+        <input
+          type="text"
+          id="hostInput"
+          placeholder="contoh: google.com atau 8.8.8.8"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+
+      <div class="port-type-group">
+        <label>Tipe Port</label>
+        <div class="port-type-buttons" role="radiogroup" aria-label="Pilih tipe port">
+          <button class="port-type-btn active" data-type="custom" role="radio" aria-checked="true">Custom</button>
+          <button class="port-type-btn" data-type="server" role="radio" aria-checked="false">Server</button>
+          <button class="port-type-btn" data-type="game" role="radio" aria-checked="false">Game</button>
+          <button class="port-type-btn" data-type="application" role="radio" aria-checked="false">Application</button>
+          <button class="port-type-btn" data-type="p2p" role="radio" aria-checked="false">P2P</button>
+          <button class="port-type-btn" data-type="common" role="radio" aria-checked="false">Common</button>
+        </div>
+      </div>
+
+      <div class="custom-ports-group" id="customPortsGroup">
+        <label for="customPortsInput">Port Numbers <span class="hint">(pisahkan dengan koma, maks 100)</span></label>
+        <input
+          type="text"
+          id="customPortsInput"
+          placeholder="contoh: 80, 443, 8080, 3306"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+
+      <div class="preset-ports-display" id="presetPortsDisplay" hidden>
+        <label>Port yang akan di-scan:</label>
+        <div class="port-tags" id="portTags"></div>
+      </div>
+
+      <button class="scan-btn" id="scanBtn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        Scan Ports
+      </button>
+    </section>
+
+    <!-- Loading -->
+    <div class="loading" id="loading" hidden>
+      <div class="spinner" aria-label="Scanning..."></div>
+      <p>Scanning ports... mohon tunggu</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-msg" id="errorMsg" hidden role="alert"></div>
+
+    <!-- Results -->
+    <section class="card results-card" id="resultsCard" hidden aria-label="Scan Results">
+      <div class="results-header">
+        <h2>Hasil Scan</h2>
+        <div class="results-meta" id="resultsMeta"></div>
+      </div>
+
+      <div class="results-summary" id="resultsSummary"></div>
+
+      <div class="results-table-wrapper">
+        <table class="results-table" id="resultsTable">
+          <thead>
+            <tr>
+              <th scope="col">Port</th>
+              <th scope="col">Service</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="card info-card">
+      <h2>Apa itu Port Checker?</h2>
+      <p>Port Checker adalah tool online yang digunakan untuk mengecek apakah sebuah port pada server atau komputer dalam keadaan <strong>terbuka (open)</strong>, <strong>tertutup (closed)</strong>, atau <strong>timeout</strong>.</p>
+
+      <h3>Bagaimana Cara Kerjanya?</h3>
+      <p>Tool ini mengirimkan koneksi TCP ke port yang dituju. Jika koneksi berhasil, port dianggap <strong>open</strong>. Jika ditolak, port dianggap <strong>closed</strong>. Jika tidak ada respons dalam batas waktu, statusnya <strong>timeout</strong>.</p>
+
+      <h3>Tipe Respons</h3>
+      <div class="status-legend">
+        <div class="legend-item">
+          <span class="status-dot open"></span>
+          <div>
+            <strong>Open</strong>
+            <p>Port menerima koneksi dan siap menerima traffic.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <span class="status-dot closed"></span>
+          <div>
+            <strong>Closed</strong>
+            <p>Port aktif menolak koneksi. Tidak ada service yang berjalan.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <span class="status-dot timeout"></span>
+          <div>
+            <strong>Timeout</strong>
+            <p>Tidak ada respons. Port mungkin diblokir oleh firewall.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Port Checker. Tool gratis untuk mengecek port terbuka.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
